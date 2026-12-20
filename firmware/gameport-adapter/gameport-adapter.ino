@@ -17,30 +17,35 @@
 #include "DigitalPin.h"
 #include "HidJoystick.h"
 
-#include "CHFlightstickPro.h"
 #include "CHF16CombatStick.h"
+#include "CHFlightstickPro.h"
 #include "GenericJoystick.h"
 #include "GrIP.h"
 #include "Logitech.h"
 #include "Sidewinder.h"
+#include "TMDC.h"
 #include "ThrustMaster.h"
 #include "NE558.h"
 
 static Joystick *createJoystick() {
 
-  const auto sw1 = DigitalInput<14, true>{}.isLow();
-  const auto sw2 = DigitalInput<15, true>{}.isLow();
-  const auto sw3 = DigitalInput<20, true>{}.isLow();
-  const auto sw4 = DigitalInput<21, true>{}.isLow();
-  const auto sw = sw4 << 3 | sw3 << 2 | sw2 << 1 | sw1;
+  const auto sw1 = DigitalInput<14, true>{};
+  const auto sw2 = DigitalInput<15, true>{};
+  const auto sw3 = DigitalInput<20, true>{};
+  const auto sw4 = DigitalInput<21, true>{};
+
+  // Give some time to setup the input
+  delay(1);
+
+  const auto sw = !sw4 << 3 | !sw3 << 2 | !sw2 << 1 | !sw1;
 
   switch (sw) {
     case 0b0001:
-      return new GenericJoystick<2,4>;
+      return new GenericJoystick<2, 4>;
     case 0b0010:
-      return new GenericJoystick<3,4>;
+      return new GenericJoystick<3, 4>;
     case 0b0011:
-      return new GenericJoystick<4,4>;
+      return new GenericJoystick<4, 4>;
     case 0b0100:
       return new CHFlightstickPro;
     case 0b0101:
@@ -55,23 +60,25 @@ static Joystick *createJoystick() {
       return new Logitech;
     case 0b1111:
       return new NE558<2,2>;
+    case 0b1010:
+      return new TMDC;
     default:
-      return new GenericJoystick<2,2>;
+      return new GenericJoystick<2, 2>;
   }
 }
 
 void setup() {
-    // DEBUG information: Debugging is turned off by default
-    // Comment the "NDEBUG" line in "Utilities.h" to enable logging to the serial monitor
-    initLog();
+  // DEBUG information: Debugging is turned off by default
+  // Comment the "NDEBUG" line in "Utilities.h" to enable logging to the serial monitor
+  initLog();
 }
 
 void loop() {
 
-  static auto hidJoystick = []() {
-      HidJoystick hidJoystick;
-      hidJoystick.init(createJoystick());
-      return hidJoystick;
+  static auto hidJoystick = [] {
+    HidJoystick hidJoystick;
+    hidJoystick.init(createJoystick());
+    return hidJoystick;
   }();
 
   hidJoystick.update();
