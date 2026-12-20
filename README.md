@@ -74,24 +74,29 @@ Currently, the following drivers are implemented. To select the right driver, yo
 have to use four switches, as shown in the table. The switches may be changed or
 extended in the future, so please pay attention to the updates.
 
-Joystick Model           | Buttons | Axes  |  Hat | SW1-4 | Comments
--------------------------|---------|-------|------|-------|-------------------------------------
-Generic Analog           | 2       | 2     | 0    | 0000  | 
-Generic Analog           | 4       | 2     | 0    | 1000  | 
-Generic Analog           | 4       | 3     | 0    | 0100  | 3rd Axis is throttle
-Generic Analog           | 4       | 4     | 0    | 1100  | 
-CH FlightStick           | 4       | 4     | 1    | 0010  | Analog, DOS-compatible
-CH F16 Combat Stick      | 10      | 3     | 1    | 0110  | Analog, DOS-compatible
-ThrustMaster             | 4       | 3     | 1    | 1010  | Analog, DOS-compatible 
-Sidewinder GamePad       | 10      | 2     | 0    | 1110  | Digital protocol
-Sidewinder 3D Pro        | 8       | 4     | 1    | 1110  | Digital protocol
-Sidewinder 3D Pro Plus   | 9       | 4     | 1    | 1110  | First version of Precision Pro
-Sidewinder Precision Pro | 9       | 4     | 1    | 1110  | Digital protocol
-Sidewinder FFB Pro       | 9       | 4     | 1    | 1110  | Digital, FFB not yet implemented
-Sidewinder FFB Wheel     | 8       | 3     | 0    | 1110  | Digital, FFB not yet implemented
-Gravis GamePad Pro       | 10      | 2     | 0    | 0001  | Digital protocol (GrIP)
-Logitech WingMan Extreme | 6       | 3     | 1    | 1001  | Digital protocol (ADI)
-Logitech CyberMan 2      | 8       | 6     | 0    | 1001  | Digital proticol (ADI)
+Joystick Model               | Buttons | Axes  |  Hat | SW1-4 | Protocol   | Comments
+-----------------------------|---------|-------|------|-------|------------|------------------------------------
+Generic Analog               | 2       | 2     | 0    | 0000  | Analogue   |
+Generic Analog               | 4       | 2     | 0    | 1000  | Analogue   |
+Generic Analog               | 4       | 3     | 0    | 0100  | Analogue   | 3rd Axis is throttle
+Generic Analog               | 4       | 4     | 0    | 1100  | Analogue   |
+CH FlightStick               | 4       | 4     | 1    | 0010  | Analogue   |
+CH F16 Combat Stick          | 10      | 3     | 1    | 0110  | Analogue   |
+ThrustMaster                 | 4       | 3     | 1    | 1010  | Analogue   | FCS MARK I/II & PFCS
+ThrustMaster Millenium 3D    | 6       | 4     | 1    | 0101  | TMDC       | 
+Sidewinder GamePad           | 10      | 2     | 0    | 1110  | Sidewinder |
+Sidewinder 3D Pro            | 8       | 4     | 1    | 1110  | Sidewinder |
+Sidewinder 3D Pro Plus       | 9       | 4     | 1    | 1110  | Sidewinder | First version of Precision Pro
+Sidewinder Precision Pro     | 16      | 4     | 1    | 1110  | Sidewinder | Shift doubbles the buttons
+Sidewinder FFB Pro           | 16      | 4     | 1    | 1110  | Sidewinder | FFB not yet implemented
+Sidewinder FFB Wheel         | 8       | 3     | 0    | 1110  | Sidewinder | FFB not yet implemented
+Gravis GamePad Pro           | 10      | 2     | 0    | 0001  | GrIP       |
+Logitech WingMan Extreme     | 6       | 3     | 1    | 1001  | ADI        |
+Logitech CyberMan 2          | 8       | 6     | 0    | 1001  | ADI        |
+Logitech WingMan Interceptor | 9       | 3     | 3    | 1001  | ADI        | 2 hats are mapped as 4 axes
+Logitech ThunderPad Digital  | 8       | 2     | 0    | 1001  | ADI        | Directional buttons mapped as 2 axes
+Logitech WingMan Gamepad     | 11      | 2     | 0    | 1001  | ADI        | Directional buttons mapped as 2 axes
+Logitech WingMan Light       | 2       | 2     | 0    | 0000  | Analogue   |
 
 *Remarks:*
 
@@ -107,29 +112,41 @@ Gravis GamePad Pro, but without daisy chaining possibility so far.
 - The implementation of the ADI protocol used by Logitech should work with all
 the devices which support that protocol. However only the listed Logitech devices 
 were tested so far.
+- Likewise, for TMDC devices (ThrustMaster Direct Connect) only the Millenium 3D
+has been tested. Rage 3D, Attack Throttle, Frag Master and Fusion Gamepad devices
+are defined in code but button and axis mappings need verification.  
 
 ## Which joysticks were tested?
 
 Many joysticks in the wild are using the same digital protocol or are backwards
 compatible to the analog joysticks as they were used back in the days in DOS.
-Following list contains all the devices wich were reported by others as working
+Following list contains all the devices which were reported by others as working
 so far:
 
+* CH Mach I+ (analog, 2-axes, 2-buttons)
 * Gravis Analog Pro (analog)
-* Gravis PC GamePad (analog)
 * Gravis GamePad Pro
+* Gravis PC GamePad (analog)
+* InterAct UltraRacer PC (analog)
+* Logitech CyberMan 2
+* Logitech WingMan Extreme Digital
+* Logitech WingMan Interceptor
+* Logitech WingMan Light
+* Logitech ThunderPad Digital
+* Logitech WingMan Gamepad
+* Medion Joypad MD9823 (analog, 4-axes, 4-buttons)
 * QuickShot QS-123E "Warrior 5" (analog)
+* Quickshot QS-146 "Intruder 5" (analog)
+* Quickshot QS-151 "Aviator" (analog)
 * QuickShot QS-201 "Super Warrior" (analog)
 * QuickShot QS-203 "Avenger" (analog)
-* Sidewinder GamePad
 * Sidewinder 3D Pro
 * Sidewinder 3D Pro Plus
-* Sidewinder Precision Pro
 * Sidewinder ForceFeedBack Pro
 * Sidewinder ForceFeedBack Wheel
-* Logitech WingMan Extreme Digital
-* Logitech CyberMan 2
-* InterAct UltraRacer PC (analog)
+* Sidewinder GamePad
+* Sidewinder Precision Pro
+* ThrustMaster Millenium 3D Inceptor 
 
 Sidewinder 3D Pro can be switched between analog and digital mode and in analog
 mode it can emulate the ThrustMaster and CH FlightStick. That's why you see them in
